@@ -56,9 +56,8 @@ pub fn save(path: &Path, cache: &Cache) {
     let _ = std::fs::write(path, bytes);
 }
 
-pub fn modified_secs(metadata: &std::fs::Metadata) -> u64 {
-    metadata
-        .modified()
+pub fn modified_secs(modified: std::io::Result<std::time::SystemTime>) -> u64 {
+    modified
         .ok()
         .and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok())
         .map_or(0, |duration| duration.as_secs())
