@@ -75,7 +75,7 @@ fn collect_files(roots: &[(PathBuf, FontSource)]) -> Vec<(PathBuf, FontSource, u
             files.push((
                 path.to_path_buf(),
                 source::classify(path, roots),
-                cache::modified_secs(&metadata),
+                cache::modified_secs(metadata.modified()),
                 metadata.len(),
             ));
         }
